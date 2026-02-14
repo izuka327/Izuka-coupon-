@@ -151,7 +151,46 @@
     checkPercentage();
   });
 
-  draw();
+  draw() 
+<!DOCTYPE html>
+<html>
+<head>
+<title>Coupon Access</title>
+</head>
+<body>
+
+<h2>Enter Coupon Code</h2>
+<input type="text" id="code" placeholder="Enter Code">
+<button onclick="checkCode()">Submit</button>
+<p id="msg"></p>
+
+<script>
+const validCode = "IZUKA2026";
+
+function checkCode() {
+
+  if(localStorage.getItem("used") === "true"){
+    document.getElementById("msg").innerHTML =
+    " Coupon already used!";
+    return;
+  }
+
+  let userCode = document.getElementById("code").value;
+
+  if(userCode === validCode){
+    localStorage.setItem("used","true");
+    document.getElementById("msg").innerHTML =
+    " Coupon Activated!";
+  } else {
+    document.getElementById("msg").innerHTML =
+    " Invalid Code!";
+  }
+}
+</script>
+
+</body>
+</html>
+  
 </script>
 </body>
 </html>
